@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শুধু তোমার জন্য ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #fffafb;
+            --soft-pink: #ffe6eb;
+            --medium-pink: #ffb3c6;
+            --deep-red: #b91c48;
+            --maroon: #7a0c2e;
+            --text-dark: #4a1525;
+            --white: #ffffff;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.7;
+            position: relative;
+        }
+        .floating-hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bg-heart {
+            position: absolute;
+            bottom: -50px;
+            color: var(--medium-pink);
+            opacity: 0.45;
+            animation: floatUp linear infinite;
+            user-select: none;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 80px 20px;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            color: var(--maroon);
+            margin-bottom: 45px;
+            font-weight: 700;
+            position: relative;
+        }
+        .section-title::after {
+            content: '♥';
+            display: block;
+            font-size: 1.2rem;
+            color: var(--deep-red);
+            margin-top: 5px;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #fff0f4 0%, #ffe0e9 100%);
+            max-width: 100%;
+            padding: 40px 20px;
+        }
+        .hero-content {
+            max-width: 720px;
+            animation: fadeInScale 1.2s ease-out;
+        }
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--maroon);
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 10px rgba(185, 28, 72, 0.12);
+        }
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 35px;
+            font-weight: 400;
+        }
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--deep-red), var(--maroon));
+            color: var(--white);
+            padding: 14px 34px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.15rem;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(185, 28, 72, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(185, 28, 72, 0.45);
+        }
+        .timeline {
+            position: relative;
+            max-width: 750px;
+            margin: 0 auto;
+            padding-left: 35px;
+            border-left: 3px solid var(--medium-pink);
+        }
+        .timeline-item {
+            position: relative;
+            background: var(--white);
+            padding: 25px 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 20px rgba(122, 12, 46, 0.06);
+            border: 1px solid var(--soft-pink);
+            transition: transform 0.3s ease;
+        }
+        .timeline-item:hover {
+            transform: translateX(6px);
+        }
+        .timeline-item::before {
+            content: '❤';
+            position: absolute;
+            left: -49px;
+            top: 24px;
+            width: 26px;
+            height: 26px;
+            background: var(--deep-red);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            box-shadow: 0 0 0 5px var(--soft-pink);
+        }
+        .timeline-item h3 {
+            color: var(--deep-red);
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+        .timeline-item p {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 24px;
+        }
+        .love-card {
+            background: linear-gradient(145deg, #ffffff, #fff5f8);
+            padding: 30px 24px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(185, 28, 72, 0.08);
+            border: 1px solid var(--soft-pink);
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .love-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 14px 30px rgba(185, 28, 72, 0.16);
+            border-color: var(--medium-pink);
+        }
+        .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        .love-card p {
+            font-size: 1.12rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        .letter-wrapper {
+            max-width: 760px;
+            margin: 0 auto;
+            background: #fffdf9;
+            padding: 45px 40px;
+            border-radius: 18px;
+            box-shadow: 0 12px 35px rgba(122, 12, 46, 0.1);
+            border: 2px dashed var(--medium-pink);
+            position: relative;
+        }
+        .letter-wrapper::before {
+            content: '💌';
+            font-size: 2.5rem;
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-cream);
+            padding: 0 12px;
+        }
+        .letter-text {
+            font-size: 1.25rem;
+            line-height: 1.95;
+            color: var(--maroon);
+            text-align: center;
+            font-weight: 500;
+        }
+        .surprise-section {
+            text-align: center;
+            background: linear-gradient(135deg, #ffe6eb 0%, #fff0f5 100%);
+            border-radius: 28px;
+            padding: 60px 25px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 30px rgba(185, 28, 72, 0.08);
+        }
+        .surprise-question {
+            font-size: 2.1rem;
+            color: var(--maroon);
+            margin-bottom: 35px;
+            font-weight: 700;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            min-height: 70px;
+            position: relative;
+        }
+        .btn-yes {
+            background: linear-gradient(135deg, #e11d48, #9f1239);
+            color: var(--white);
+            border: none;
+            padding: 15px 34px;
+            font-size: 1.2rem;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35);
+            transition: transform 0.25s ease;
+        }
+        .btn-yes:hover {
+            transform: scale(1.08);
+        }
+        .btn-no {
+            background: var(--white);
+            color: var(--maroon);
+            border: 2px solid var(--medium-pink);
+            padding: 13px 28px;
+            font-size: 1.1rem;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        .funny-hint {
+            margin-top: 15px;
+            font-size: 1rem;
+            color: var(--deep-red);
+            font-weight: 600;
+            min-height: 24px;
+        }
+        .surprise-message {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: var(--white);
+            border-radius: 18px;
+            color: var(--maroon);
+            font-size: 1.4rem;
+            font-weight: 700;
+            box-shadow: 0 8px 25px rgba(185, 28, 72, 0.15);
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.7); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .confetti-piece {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            font-size: 1.6rem;
+            animation: confettiFall 3s ease-out forwards;
+        }
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-20px) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+        footer {
+            text-align: center;
+            padding: 28px 15px;
+            background: var(--maroon);
+            color: var(--soft-pink);
+            font-family: 'Playfair Display', 'Hind Siliguri', serif;
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 1;
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.12rem;
+            }
+            .section-title {
+                font-size: 1.9rem;
+            }
+            .letter-wrapper {
+                padding: 35px 22px;
+            }
+            .letter-text {
+                font-size: 1.12rem;
+            }
+            .surprise-question {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts-container" id="floatingHearts"></div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>শুধু তোমার জন্য ❤️</h1>
+            <p>আমার জীবনের সবচেয়ে প্রিয় মানুষটিকে উৎসর্গ করে এই ছোট্ট জায়গাটা। হাজারো মানুষের ভিড়ে আমার চোখ শুধু তোমাকেই খোঁজে।</p>
+            <a href="#our-story" class="btn-primary">আমাদের গল্প দেখো ↓</a>
+        </div>
+    </section>
+
+    <section id="our-story" class="reveal">
+        <h2 class="section-title">আমাদের ভালোবাসার শুরু</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>প্রথম কথা ও দেখা</h3>
+                <p>যেদিন প্রথম তোমার সাথে কথা হয়েছিল, তখনও বুঝিনি তুমি আমার জীবনের এতটা জুড়ে বসে যাবে।</p>
+            </div>
+            <div class="timeline-item">
+                <h3>ভালোবাসার অনুভূতি</h3>
+                <p>তোমার কথা বলার ধরন আর কেয়ার করার মাঝে কখন যে তোমাকে ভালোবেসে ফেলেছি, টেরই পাইনি।</p>
+            </div>
+            <div class="timeline-item">
+                <h3>সবচেয়ে প্রিয় মুহূর্তগুলো</h3>
+                <p>তোমার সাথে কাটানো প্রতিটি মুহূর্তই আমার কাছে অমূল্য। তোমার পাশে থাকলে পৃথিবীর সব ক্লান্তি ভুলে যাই।</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="reasons" class="reveal">
+        <h2 class="section-title">কেন তোমাকে এত ভালোবাসি?</h2>
+        <div class="cards-grid">
+            <div class="love-card">
+                <span class="card-icon">😊</span>
+                <p>তোমার সাথে কথা বলে, আমার সব মন খারাপ নিমেষেই শেষ হয়ে যায়।</p>
+            </div>
+            <div class="love-card">
+                <span class="card-icon">🥰</span>
+                <p>আমার ছোট ছোট আবদার আর পাগলামিগুলো তুমি যেভাবে সামলাও, তা সত্যিই অসাধারণ।</p>
+            </div>
+            <div class="love-card">
+                <span class="card-icon">🤝</span>
+                <p>তুমি পাশে থাকলে মনে হয়, যেকোনো কঠিন সময়ও পার করা সম্ভব।</p>
+            </div>
+            <div class="love-card">
+                <span class="card-icon">💖</span>
+                <p>তুমি যেমন, ঠিক তেমনভাবেই তোমাকে ভালোবাসি—কোনো শর্ত ছাড়াই।</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="love-letter" class="reveal">
+        <h2 class="section-title">তোমার জন্য একটি ছোট্ট চিঠি</h2>
+        <div class="letter-wrapper">
+            <p class="letter-text">
+                “সময় যত যাচ্ছে, তোমার প্রতি আমার ভালোবাসা ততই গভীর হচ্ছে। জীবনে অনেক কিছু বদলে যেতে পারে, কিন্তু আমার জীবনে তোমার জায়গাটা সবসময় একই থাকবে, বরং আরও মজবুত হবে। ভালো থেকো আমার ভালোবাসা, আর সারাজীবন এভাবেই আমার হাতটা ধরে রেখো। আমি তোমাকে অনেক ভালোবাসি।”
+            </p>
+        </div>
+    </section>
+
+    <section id="surprise" class="reveal">
+        <div class="surprise-section">
+            <h2 class="surprise-question">তুমি কি আমাকে ভালোবাসো?</h2>
+            <div class="btn-group">
+                <button class="btn-yes" id="yesBtn">হ্যাঁ, অনেক ভালোবাসি ❤️</button>
+                <button class="btn-no" id="noBtn">একটু কম</button>
+            </div>
+            <div class="funny-hint" id="funnyHint"></div>
+            <div class="surprise-message" id="surpriseMessage">
+                আমিও তোমাকে পৃথিবীর সবচেয়ে বেশি ভালোবাসি! সারাজীবন এভাবেই পাশে থেকো। 🥰💖
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        Made with endless love, just for you ❤️
+    </footer>
+
+    <script>
+        const floatingContainer = document.getElementById('floatingHearts');
+        const heartSymbols = ['❤', '💖', '💕', '💗', '💓'];
+
+        function createFloatingHeart() {
+            const heart = document.createElement('span');
+            heart.classList.add('bg-heart');
+            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 18 + 14) + 'px';
+            heart.style.animationDuration = (Math.random() * 6 + 7) + 's';
+            floatingContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 13000);
+        }
+
+        setInterval(createFloatingHeart, 550);
+
+        const revealElements = document.querySelectorAll('.reveal');
+
+        function checkReveal() {
+            const triggerBottom = window.innerHeight * 0.85;
+            revealElements.forEach(el => {
+                const boxTop = el.getBoundingClientRect().top;
+                if (boxTop < triggerBottom) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkReveal);
+        checkReveal();
+
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const funnyHint = document.getElementById('funnyHint');
+        const surpriseMessage = document.getElementById('surpriseMessage');
+
+        const funnyMessages = [
+            "এই অপশনটা কাজ করবে না, তুমি আমাকে অনেক ভালোবাসো! 😜",
+            "উহুঁ! ওদিকে যাওয়া যাবে না, ডানদিকের বাটনটা চাপো ❤️",
+            "এত সহজে 'একটু কম' বলা যাবে না! 😉",
+            "বাটনটাও লজ্জা পেয়ে সরে যাচ্ছে দেখো! 🥰"
+        ];
+        let msgIndex = 0;
+
+        function moveNoButton() {
+            const maxX = 120;
+            const maxY = 60;
+            const randomX = Math.floor(Math.random() * (maxX * 2 + 1)) - maxX;
+            const randomY = Math.floor(Math.random() * (maxY * 2 + 1)) - maxY;
+
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            funnyHint.innerText = funnyMessages[msgIndex % funnyMessages.length];
+            msgIndex++;
+        }
+
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        yesBtn.addEventListener('click', () => {
+            surpriseMessage.style.display = 'block';
+            funnyHint.innerText = '';
+            noBtn.style.display = 'none';
+            launchConfettiHearts();
+        });
+
+        function launchConfettiHearts() {
+            const celebrationIcons = ['❤️', '💖', '🥰', '💕', '🌹', '✨', '💘'];
+            for (let i = 0; i < 65; i++) {
+                setTimeout(() => {
+                    const piece = document.createElement('div');
+                    piece.classList.add('confetti-piece');
+                    piece.innerText = celebrationIcons[Math.floor(Math.random() * celebrationIcons.length)];
+                    piece.style.left = Math.random() * 100 + 'vw';
+                    piece.style.top = '-20px';
+                    piece.style.fontSize = (Math.random() * 18 + 18) + 'px';
+                    piece.style.animationDuration = (Math.random() * 1.5 + 2) + 's';
+                    document.body.appendChild(piece);
+
+                    setTimeout(() => {
+                        piece.remove();
+                    }, 3500);
+                }, i * 35);
+            }
+        }
+    </script>
+</body>
+</html>
